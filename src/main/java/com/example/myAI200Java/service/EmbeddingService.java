@@ -1,8 +1,7 @@
+
 package com.example.myAI200Java.service;
 
-
 import com.openai.client.OpenAIClient;
-import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.models.embeddings.EmbeddingCreateParams;
 
 import java.util.List;
@@ -17,25 +16,22 @@ public class EmbeddingService {
     private final String embeddingModel;
 
     public EmbeddingService(
-            @Value("${azure.openai.api-key}") String apiKey,
-            @Value("${azure.openai.endpoint}") String endpoint,
+            OpenAIClient client,
             @Value("${azure.openai.embedding-model}") String embeddingModel) {
 
+        this.client = client;
         this.embeddingModel = embeddingModel;
-
-        this.client = OpenAIOkHttpClient.builder()
-                .baseUrl(endpoint)
-                .apiKey(apiKey)
-                .build();
     }
 
     public List<Float> generateEmbedding(String text) {
 
-        EmbeddingCreateParams params = EmbeddingCreateParams.builder()
-                .model(embeddingModel)
-                .input(text)
-                .encodingFormat(EmbeddingCreateParams.EncodingFormat.FLOAT)
-                .build();
+        EmbeddingCreateParams params =
+                EmbeddingCreateParams.builder()
+                        .model(embeddingModel)
+                        .input(text)
+                        .encodingFormat(
+                                EmbeddingCreateParams.EncodingFormat.FLOAT)
+                        .build();
 
         var response = client.embeddings().create(params);
 
