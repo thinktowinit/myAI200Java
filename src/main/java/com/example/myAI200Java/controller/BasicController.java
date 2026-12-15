@@ -9,7 +9,7 @@ public class BasicController {
 	@GetMapping("/status")
 	public String chat() {
 
-		return "success2";
+		return "success";
 	}
 
 }
