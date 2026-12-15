@@ -1,5 +1,24 @@
-FROM eclipse-temurin:25-jre
+
+# Stage 1: Build Spring Boot application
+FROM maven:3.9-eclipse-temurin-25 AS build
+
 WORKDIR /app
-COPY target/*.jar app.jar
+
+# Copy Maven project files
+COPY pom.xml .
+COPY src ./src
+
+# Build JAR
+RUN mvn clean package -DskipTests
+
+# Stage 2: Run Spring Boot application
+FROM eclipse-temurin:25-jre
+
+WORKDIR /app
+
+# Copy generated JAR from build stage
+COPY --from=build /app/target/*.jar app.jar
+
 EXPOSE 8080
+
 ENTRYPOINT ["java", "-jar", "app.jar"]
