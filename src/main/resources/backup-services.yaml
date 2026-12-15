@@ -1,0 +1,39 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: "2026-12-12T05:21:58Z"
+    finalizers:
+    - service.kubernetes.io/load-balancer-cleanup
+    name: myai200java-service
+    namespace: myai200java
+    resourceVersion: "16447"
+    uid: 9794ea0a-9047-4861-b732-1c11288ab736
+  spec:
+    allocateLoadBalancerNodePorts: true
+    clusterIP: 10.0.42.129
+    clusterIPs:
+    - 10.0.42.129
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 32486
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: myai200java
+    sessionAffinity: None
+    type: LoadBalancer
+  status:
+    loadBalancer:
+      ingress:
+      - ip: 20.232.74.179
+        ipMode: VIP
+kind: List
+metadata:
+  resourceVersion: ""

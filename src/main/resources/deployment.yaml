@@ -1,0 +1,24 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myai200java-deployment
+  namespace: myai200java
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: myai200java
+  template:
+    metadata:
+      labels:
+        app: myai200java
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: myai200java-sa
+      containers:
+        - name: myai200java
+          image: myai200javacontainer.azurecr.io/myai200java:managedidentity
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
