@@ -3,6 +3,8 @@ package com.example.myAI200Java.entity;
 
 
 
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 
@@ -21,7 +23,7 @@ public class Student {
     
     private String details;
     
-    private String embeddingDetails;
+    private List<Float> embeddingDetails;
 
 	public String getId() {
 		return id;
@@ -71,13 +73,15 @@ public class Student {
 		this.details = details;
 	}
 
-	public String getEmbeddingDetails() {
+	public List<Float> getEmbeddingDetails() {
 		return embeddingDetails;
 	}
 
-	public void setEmbeddingDetails(String embeddingDetails) {
+	public void setEmbeddingDetails(List<Float> embeddingDetails) {
 		this.embeddingDetails = embeddingDetails;
 	}
+
+	
     
     
 }
