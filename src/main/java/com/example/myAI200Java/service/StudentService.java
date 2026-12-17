@@ -13,5 +13,6 @@ public interface StudentService {
 	List<Student> findAll();
 
 	void deleteById(String id);
+	 public List<Student> search(String text);
 
 }

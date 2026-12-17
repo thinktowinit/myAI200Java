@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.myAI200Java.entity.Student;
@@ -54,5 +55,10 @@ public class StudentController {
 
         service.deleteById(id);
         return "Student deleted successfully";
+    }
+    
+    @GetMapping("/search")
+    public List<Student> search(@RequestParam String text) {
+        return service.search(text);
     }
 }

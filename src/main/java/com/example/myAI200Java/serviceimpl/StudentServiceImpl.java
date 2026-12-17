@@ -40,5 +40,13 @@ public class StudentServiceImpl implements StudentService {
     public void deleteById(String id) {
         repository.deleteById(id);
     }
+    
+    public List<Student> search(String text) {
+
+        List<Float> queryEmbedding =
+                embeddingService.generateEmbedding(text);
+
+        return repository.searchByVector(queryEmbedding);
+    }
 }
 
