@@ -14,7 +14,7 @@ import com.azure.cosmos.models.SqlParameter;
 import com.azure.cosmos.models.SqlQuerySpec;
 import com.example.myAI200Java.entity.Student;
 
-@Repository
+//@Repository
 public class StudentRepository {
 
     private final CosmosContainer container;

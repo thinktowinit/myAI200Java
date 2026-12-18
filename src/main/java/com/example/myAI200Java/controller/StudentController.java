@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.myAI200Java.entity.Student;
+import com.example.myAI200Java.entity.StudentEntity;
 import com.example.myAI200Java.service.StudentService;
 
 @RestController
@@ -22,43 +23,73 @@ import com.example.myAI200Java.service.StudentService;
 public class StudentController {
 
 	@Autowired
-    private StudentService service;
+	private StudentService service;
 
- 
+//	@PostMapping
+//	public Student save(@RequestBody Student student) {
+//		return service.save(student);
+//	}
+//
+//	@GetMapping("/{id}")
+//	public Student findById(@PathVariable String id) {
+//		return service.findById(id);
+//	}
+//
+//	@GetMapping
+//	public List<Student> findAll() {
+//		return service.findAll();
+//	}
+//
+//	@PutMapping("/{id}")
+//	public Student update(@PathVariable String id, @RequestBody Student student) {
+//
+//		student.setId(id);
+//		return service.save(student);
+//	}
+//
+//	@DeleteMapping("/{id}")
+//	public String delete(@PathVariable String id) {
+//
+//		service.deleteById(id);
+//		return "Student deleted successfully";
+//	}
+//
+//	@GetMapping("/search")
+//	public List<Student> search(@RequestParam String text) {
+//		return service.search(text);
+//	}
 
-    @PostMapping
-    public Student save(@RequestBody Student student) {
-        return service.save(student);
-    }
+	@PostMapping("/se")
+	public StudentEntity saveSe(@RequestBody StudentEntity student) {
+		return service.saveStudentEntity(student);
+	}
 
-    @GetMapping("/{id}")
-    public Student findById(@PathVariable String id) {
-        return service.findById(id);
-    }
+	@GetMapping("/{id}")
+	public StudentEntity findSeById(@PathVariable Long id) {
+		return service.findStudentEntityById(id);
+	}
 
-    @GetMapping
-    public List<Student> findAll() {
-        return service.findAll();
-    }
+	@GetMapping("/getAllStes")
+	public List<StudentEntity> findAllSe() {
+		return service.findAllStudentEntitys();
+	}
 
-    @PutMapping("/{id}")
-    public Student update(
-            @PathVariable String id,
-            @RequestBody Student student) {
+	@PutMapping("/ste/{id}")
+	public StudentEntity updateSe(@PathVariable Long id, @RequestBody StudentEntity student) {
 
-        student.setId(id);
-        return service.save(student);
-    }
+		student.setId(id);
+		return service.saveStudentEntity(student);
+	}
 
-    @DeleteMapping("/{id}")
-    public String delete(@PathVariable String id) {
+	@DeleteMapping("/ste/{id}")
+	public String deleteSe(@PathVariable Long id) {
 
-        service.deleteById(id);
-        return "Student deleted successfully";
-    }
-    
-    @GetMapping("/search")
-    public List<Student> search(@RequestParam String text) {
-        return service.search(text);
-    }
+		service.deleteStudentEntityById(id);
+		return "Student deleted successfully";
+	}
+
+	@GetMapping("/ste/search")
+	public List<StudentEntity> searchSe(@RequestParam String text) {
+		return service.searchStudentEntity(text);
+	}
 }

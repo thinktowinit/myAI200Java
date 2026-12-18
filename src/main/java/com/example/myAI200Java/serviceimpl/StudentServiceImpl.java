@@ -1,52 +1,62 @@
-package com.example.myAI200Java.serviceimpl;
 
+package com.example.myAI200Java.serviceimpl;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.example.myAI200Java.entity.Student;
-import com.example.myAI200Java.repository.StudentRepository;
-import com.example.myAI200Java.service.EmbeddingService;
+import com.example.myAI200Java.entity.StudentEntity;
+import com.example.myAI200Java.repository.StudentJpaRepository;
 import com.example.myAI200Java.service.StudentService;
 
 @Service
 public class StudentServiceImpl implements StudentService {
 
-    private final StudentRepository repository;
-    
-    private final EmbeddingService embeddingService;
+    private final StudentJpaRepository studentJpaRepository;
 
-    public StudentServiceImpl(StudentRepository repository,EmbeddingService embeddingService) {
-        this.repository = repository;
-        this.embeddingService = embeddingService;
+    public StudentServiceImpl(
+            StudentJpaRepository studentJpaRepository) {
+        this.studentJpaRepository = studentJpaRepository;
     }
 
-    public Student save(Student student) {
-    	
-    List<Float> list = embeddingService.generateEmbedding(student.getDetails());
-       student.setEmbeddingDetails(list);
-    	return repository.save(student);
+    @Override
+    public StudentEntity saveStudentEntity(StudentEntity student) {
+        return studentJpaRepository.save(student);
     }
 
-    public Student findById(String id) {
-        return repository.findById(id);
+    @Override
+    public StudentEntity findStudentEntityById(Long id) {
+        return studentJpaRepository.findById(id)
+                .orElseThrow(() ->
+                    new RuntimeException("Student not found: " + id));
     }
 
-    public List<Student> findAll() {
-        return repository.findAll();
+    @Override
+    public List<StudentEntity> findAllStudentEntitys() {
+        return studentJpaRepository.findAll();
     }
 
-    public void deleteById(String id) {
-        repository.deleteById(id);
+    @Override
+    public StudentEntity updateStudentEntity(Long id, StudentEntity student) {
+
+        StudentEntity existing = findStudentEntityById(id);
+
+        existing.setRegisterId(student.getRegisterId());
+        existing.setName(student.getName());
+        existing.setCourse(student.getCourse());
+        existing.setEmail(student.getEmail());
+        existing.setDetails(student.getDetails());
+
+        return studentJpaRepository.save(existing);
     }
-    
-    public List<Student> search(String text) {
 
-        List<Float> queryEmbedding =
-                embeddingService.generateEmbedding(text);
+    @Override
+    public void deleteStudentEntityById(Long id) {
+        studentJpaRepository.deleteById(id);
+    }
 
-        return repository.searchByVector(queryEmbedding);
+    @Override
+    public List<StudentEntity> searchStudentEntity(String text) {
+        return studentJpaRepository.findAll();
     }
 }
-
